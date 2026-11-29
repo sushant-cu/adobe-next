@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXT // SUSHANT — Digital Zine | Adobe NEXT// Campus Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #131316;
+      --surface-2: #1b1b20;
+      --text: #f4f4f0;
+      --muted: #9a9aa6;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #d4ff00;
+      --accent-ink: #0a0a0b;
+      --red: #ff3b30;
+      --radius: 14px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #ecebe4;
+      --text: #0d0d0f;
+      --muted: #575762;
+      --border: rgba(13, 13, 15, 0.14);
+      --accent: #0d0d0f;
+      --accent-ink: #d4ff00;
+      --red: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Subtle editorial dot grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    .mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 0.95rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.82rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout Containers */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .section-tag span {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Hero / Magazine Cover */
+    .cover {
+      padding-top: 52px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .issue-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 0.74rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .pill.accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+
+    h1 .italic-accent {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    [data-theme="light"] h1 .italic-accent {
+      color: var(--red);
+    }
+
+    .cover-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Cover Visual Card (Portrait or Fallback Poster) */
+    .cover-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+    }
+
+    .cover-card img.portrait {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      filter: contrast(1.06);
+    }
+
+    .cover-card.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 11, 0.88) 0%, rgba(10, 10, 11, 0.15) 55%, rgba(10, 10, 11, 0.5) 100%);
+      z-index: 2;
+    }
+
+    .cover-overlay-top,
+    .cover-overlay-bottom,
+    .fallback-art {
+      position: relative;
+      z-index: 3;
+    }
+
+    .cover-overlay-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: #f4f4f0;
+      mix-blend-mode: difference;
+    }
+
+    .fallback-art {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .fallback-monogram {
+      font-size: clamp(4.5rem, 9vw, 6.5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      color: var(--accent);
+    }
+
+    [data-theme="light"] .fallback-monogram {
+      color: var(--text);
+    }
+
+    .fallback-sub {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cover-overlay-bottom {
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cover-overlay-bottom strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .cover-overlay-bottom span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 64ch;
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    /* Bento Data Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .metric-card.highlight {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    .metric-card.highlight .metric-meta,
+    .metric-card.highlight .metric-desc {
+      color: color-mix(in srgb, var(--accent-ink) 78%, transparent);
+    }
+
+    .metric-meta {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .metric-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Proof of Craft Lab */
+    .craft-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .craft-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .craft-panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .craft-panel.active {
+      display: block;
+    }
+
+    .raw-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .visual-story-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .story-poster {
+      background: #0f0f12;
+      color: #f4f4f0;
+      border-radius: 14px;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bar-row {
+      margin-top: 12px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bar-fill.volt {
+      background: #d4ff00;
+      width: 84%;
+    }
+
+    .bar-fill.coral {
+      background: #ff453a;
+      width: 31%;
+    }
+
+    .craft-notes {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .note-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .note-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .note-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* 3-Pillar Campus Blueprint */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .pillar-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .pillar-num {
+      color: var(--red);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pillar-tag {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text);
+    }
+
+    /* Back Cover / Manifesto */
+    .manifesto {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .manifesto blockquote {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 1px solid var(--border);
+      padding-left: 28px;
+    }
+
+    .contact-stack a {
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+      word-break: break-all;
+    }
+
+    .contact-stack a:hover {
+      border-color: var(--accent);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cover,
+      .visual-story-grid,
+      .manifesto {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-grid,
+      .blueprint-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-stack {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>NEXT // SUSHANT</span>
+      </div>
+      <nav class="nav-links mono">
+        <a href="#snapshot">01. DATA</a>
+        <a href="#craft">02. CRAFT</a>
+        <a href="#blueprint">03. CAMPUS</a>
+        <a href="#manifesto">04. MANIFESTO</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">PAPER MODE</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: MAGAZINE COVER -->
+    <section class="cover">
+      <div>
+        <div class="issue-strip mono">
+          <span class="pill accent">ISSUE 01 // 2026</span>
+          <span class="pill">ADOBE NEXT// CAMPUS LEADER</span>
+          <span class="pill">CU-UP • INDIA</span>
+        </div>
+        <h1>
+          THE ENGINEER WHO THINKS IN <span class="italic-accent">Visuals.</span>
+        </h1>
+        <p class="cover-lead">
+          I am <strong>Sushant Kumar</strong> — a 1st-year B.Tech CSE undergraduate, public policy researcher, and visual storyteller turning dense economic data, AI systems, and student ideas into high-contrast stories people actually stop to read.
+        </p>
+        <div class="cover-actions">
+          <a href="#craft" class="btn-primary">See Visual Craft Demo &rarr;</a>
+          <a href="#blueprint" class="btn-ghost">CU-UP Campus Blueprint</a>
+        </div>
+      </div>
+
+      <div class="cover-card" id="coverCard">
+        <!-- Optional: Upload portrait.jpg in the same GitHub folder to automatically show your photo -->
+        <img src="portrait.jpg" alt="Sushant Kumar" class="portrait" id="portraitImg" onload="document.getElementById('coverCard').classList.add('has-photo'); document.getElementById('fallbackArt').style.display='none';" onerror="this.style.display='none';" />
+
+        <div class="cover-overlay-top mono">
+          <span>VOL. 01</span>
+          <span>CREATIVE PORTFOLIO ZINE</span>
+        </div>
+
+        <div class="fallback-art" id="fallbackArt">
+          <div class="fallback-monogram">SK // 01</div>
+          <div class="fallback-sub mono">Code &bull; Policy &bull; Visual Story</div>
+        </div>
+
+        <div class="cover-overlay-bottom">
+          <strong>Sushant Kumar</strong>
+          <span>B.Tech CSE (AI-Augmented) &bull; Chandigarh University, UP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DATA SNAPSHOT -->
+    <section id="snapshot" class="reveal">
+      <div class="section-tag"><span>01</span> PROOF IN NUMBERS</div>
+      <h2>Not a traditional cover letter. A verifiable track record.</h2>
+      <p class="section-intro">
+        Before pitching how I will build a creative culture on campus, here is the real-world reach, policy credibility, and student leadership I already bring to the table.
+      </p>
+
+      <div class="bento-grid">
+        <div class="metric-card highlight">
+          <div class="metric-meta mono">Visual Storytelling Reach</div>
+          <div class="metric-value">93,815+</div>
+          <p class="metric-desc">Unique professionals reached (137,000+ impressions) through high-contrast data &amp; policy infographics on LinkedIn.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-meta mono">MY Bharat Budget Quest 2026</div>
+          <div class="metric-value">Top 1.2%</div>
+          <p class="metric-desc">National Finalist out of 1.2M+ participants nationwide; selected for the National Virtual Dialogue with the Hon'ble Prime Minister.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-meta mono">Campus Chapter Leadership</div>
+          <div class="metric-value">1 of 72</div>
+          <p class="metric-desc">Founding President, YLAC Policy Collective @ CU-UP (1 of only 6 chapters in Uttar Pradesh), built from scratch.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-meta mono">Govt. of India Recognition</div>
+          <div class="metric-value">MoSPI</div>
+          <p class="metric-desc">Formally acknowledged by National Accounts Division (NAD-1) for technical feedback on India's GDP &amp; PFCE methodology.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-meta mono">Smart India Hackathon 2026</div>
+          <div class="metric-value">Team Lead</div>
+          <p class="metric-desc">Leading <em>Dawai Sahi Hai</em> — a multi-signal medicine verification &amp; 5-tier risk classification platform (internally shortlisted).</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-meta mono">Student Governance &amp; Civic</div>
+          <div class="metric-value">186K+ pts</div>
+          <p class="metric-desc">Elected Class Representative (B.Tech CSE) &amp; MyGov Level 5 Change Maker driving campus-wide student mobilization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: INTERACTIVE PROOF OF CRAFT -->
+    <section id="craft" class="reveal">
+      <div class="section-tag"><span>02</span> INTERACTIVE CRAFT DEMO</div>
+      <h2>How I turn dense data into scroll-stopping visuals.</h2>
+      <p class="section-intro">
+        Most students stop at raw paragraphs or cluttered slides. Toggle below to see how I redesign complex public policy research (from my VBYLD 2027 paper) into an editorial visual story.
+      </p>
+
+      <div class="craft-shell">
+        <div class="craft-controls">
+          <div>
+            <strong style="font-size: 1rem;">Case Study: Youth "Time to Productivity" Disparity</strong>
+            <div class="mono" style="font-size: 0.74rem; color: var(--muted);">Source: VBYLD 2027 Policy Paper (20/20 Round 1 Score)</div>
+          </div>
+          <div class="toggle-group" role="tablist">
+            <button class="toggle-btn" id="btnRaw" onclick="switchCraft('raw')">BEFORE: RAW TEXT</button>
+            <button class="toggle-btn active" id="btnVisual" onclick="switchCraft('visual')">AFTER: EDITORIAL VISUAL</button>
+          </div>
+        </div>
+
+        <div class="craft-panel" id="panelRaw">
+          <div class="raw-box">
+            <strong>Typical Academic / Engineering Slide Dump:</strong><br /><br />
+            "In our evaluation of the Amrit Peedhi Capability Panel framework (ages 14–30) linking APAAR, PARAKH, e-Shram, Udyam, and EPFO datasets under the DPDP Act 2023, district-level labour comparisons derived from NSO September 2026 data reveal substantial structural divergence in formal transition velocity and value-added productivity indicators between industrial hubs like Surat and agrarian-heavy districts like Darbhanga, necessitating localized skill-to-market interventions..."
+            <br /><br />
+            <span style="color: var(--red);">Result: Accurate research, but 90% of readers scroll past it in 2 seconds.</span>
+          </div>
+        </div>
+
+        <div class="craft-panel active" id="panelVisual">
+          <div class="visual-story-grid">
+            <div class="story-poster">
+              <div>
+                <div class="mono" style="font-size: 0.7rem; color: #d4ff00; letter-spacing: 0.1em;">VISUAL EXPLAINER // INDIA YOUTH DATA</div>
+                <h3 style="font-size: 1.65rem; line-height: 1.1; margin-top: 8px; letter-spacing: -0.02em;">
+                  Same Age. Same Degree.<br />Two Different Indias.
+                </h3>
+                <p style="font-size: 0.85rem; color: #a1a1aa; margin-top: 8px;">
+                  Visualizing district-level "Time to Productivity" gaps by connecting education &amp; workforce signals under DPDP 2023.
+                </p>
+              </div>
+
+              <div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>SURAT (Industrial Hub)</span><span style="color: #d4ff00;">FAST TRANSITION</span></div>
+                  <div class="bar-track"><div class="bar-fill volt"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>DARBHANGA (High-Potential Tier-3)</span><span style="color: #ff453a;">HIGH FRICTION</span></div>
+                  <div class="bar-track"><div class="bar-fill coral"></div></div>
+                </div>
+              </div>
+
+              <div class="mono" style="font-size: 0.68rem; color: #8e8e98; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px;">
+                FRAMEWORK: APAAR &rarr; PARAKH &rarr; UDYAM / EPFO &nbsp;|&nbsp; DESIGNED FOR INSTANT CLARITY
+              </div>
+            </div>
+
+            <div class="craft-notes">
+              <div class="note-item">
+                <strong>1. High-Contrast Hierarchy</strong>
+                <p>Dark ink canvas paired with sharp volt/coral signals forces the eye directly onto the core disparity within 3 seconds.</p>
+              </div>
+              <div class="note-item">
+                <strong>2. Hook-First Copywriting</strong>
+                <p>Replacing bureaucratic jargon with a human headline ("Same Age. Same Degree. Two Different Indias.") turns policy into a story.</p>
+              </div>
+              <div class="note-item">
+                <strong>3. Scalable for Campus Clubs</strong>
+                <p>This exact visual framework is what I want to teach non-designers on campus using Adobe Express &amp; Firefly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CAMPUS BLUEPRINT -->
+    <section id="blueprint" class="reveal">
+      <div class="section-tag"><span>03</span> CAMPUS EXECUTION PLAN</div>
+      <h2>What I will build as an Adobe NEXT// Campus Leader.</h2>
+      <p class="section-intro">
+        At an engineering-heavy campus like Chandigarh University, Uttar Pradesh, brilliant projects often lose because of weak visual storytelling. Here is my 3-part plan to fix that.
+      </p>
+
+      <div class="blueprint-grid">
+        <article class="pillar-card">
+          <div class="pillar-num">PILLAR // 01</div>
+          <h3>"Idea-to-Visual" Hackathon Sprints</h3>
+          <p>Run 90-minute hands-on sprints before major hackathons (like SIH) teaching B.Tech teams how to turn raw GitHub repos into sharp pitch decks, product mockups, and demo reels using Adobe Express &amp; Firefly.</p>
+          <div class="pillar-tag">TARGET: CSE &amp; HACKATHON COHORTS</div>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-num">PILLAR // 02</div>
+          <h3>Policy-to-Poster Labs</h3>
+          <p>Collaborate with the YLAC Policy Collective @ CU-UP and campus societies to convert dense research papers and civic briefs into viral carousels, zines, and campus-wide editorial campaigns.</p>
+          <div class="pillar-tag">TARGET: STUDENT CLUBS &amp; RESEARCHERS</div>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-num">PILLAR // 03</div>
+          <h3>Human-First AI &amp; Attribution</h3>
+          <p>Champion responsible generative AI adoption — positioning Adobe Firefly as a commercially safe co-pilot while teaching students originality, creative direction, and transparency via Content Credentials.</p>
+          <div class="pillar-tag">FOCUS: ETHICAL &amp; ORIGINAL CREATION</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 5: BACK COVER / MANIFESTO -->
+    <section id="manifesto" class="reveal">
+      <div class="manifesto">
+        <div>
+          <div class="section-tag"><span>04</span> CREATIVE MANIFESTO</div>
+          <blockquote>
+            "Code builds the engine. Policy writes the rules. Design decides whether anyone actually cares."
+          </blockquote>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            I don't just want to wear a Campus Leader badge — I want to turn Chandigarh University, Uttar Pradesh into a campus where every engineer, researcher, and student creator knows how to communicate their ideas with visual precision.
+          </p>
+        </div>
+
+        <div class="contact-stack">
+          <div class="mono" style="font-size: 0.72rem; color: var(--muted); text-transform: uppercase;">Connect &amp; Verify</div>
+          <a href="https://www.linkedin.com/in/sushantkumar-in/" target="_blank" rel="noopener">linkedin.com/in/sushantkumar-in &nearr;</a>
+          <a href="mailto:sushant147rajput@gmail.com">sushant147rajput@gmail.com &nearr;</a>
+          <div class="mono" style="font-size: 0.7rem; color: var(--muted); margin-top: 6px;">
+            Chandigarh University, Uttar Pradesh<br />B.Tech CSE (AI-Augmented) • 2026–2030
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SUSHANT KUMAR // ADOBE NEXT// CAMPUS LEADER APPLICATION</span>
+    <span>BUILT AS AN ORIGINAL INTERACTIVE DIGITAL ZINE</span>
+  </footer>
+
+  <script>
+    // Theme Toggle (Dark Ink <-> Editorial Paper)
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? 'DARK INK MODE' : 'PAPER MODE';
+    });
+
+    // Interactive Proof of Craft Toggle
+    function switchCraft(mode) {
+      const btnRaw = document.getElementById('btnRaw');
+      const btnVisual = document.getElementById('btnVisual');
+      const panelRaw = document.getElementById('panelRaw');
+      const panelVisual = document.getElementById('panelVisual');
+
+      if (mode === 'raw') {
+        btnRaw.classList.add('active');
+        btnVisual.classList.remove('active');
+        panelRaw.classList.add('active');
+        panelVisual.classList.remove('active');
+      } else {
+        btnVisual.classList.add('active');
+        btnRaw.classList.remove('active');
+        panelVisual.classList.add('active');
+        panelRaw.classList.remove('active');
+      }
+    }
+
+    // Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
