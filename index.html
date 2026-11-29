@@ -53,7 +53,6 @@
       transition: background var(--transition), color var(--transition);
     }
 
-    /* Subtle editorial dot grid */
     body::before {
       content: "";
       position: fixed;
@@ -115,8 +114,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.82rem;
+      gap: 20px;
+      font-size: 0.8rem;
     }
 
     .nav-links a {
@@ -284,7 +283,7 @@
       transform: translateY(-2px);
     }
 
-    /* Cover Visual Card (Portrait or Fallback Poster) */
+    /* Cover Visual Card */
     .cover-card {
       position: relative;
       aspect-ratio: 4 / 5;
@@ -442,6 +441,93 @@
     .metric-desc {
       font-size: 0.88rem;
       color: var(--muted);
+    }
+
+    /* Active Roles & Ecosystem Leadership */
+    .roles-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .role-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .role-card.wide {
+      grid-column: span 2;
+    }
+
+    .role-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-org {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .role-org {
+      color: var(--red);
+    }
+
+    .role-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .role-card h3 {
+      font-size: 1.2rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .role-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .role-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 4px 9px;
+      border-radius: 6px;
     }
 
     /* Interactive Proof of Craft Lab */
@@ -719,13 +805,15 @@
     @media (max-width: 900px) {
       .cover,
       .visual-story-grid,
-      .manifesto {
+      .manifesto,
+      .bento-grid,
+      .blueprint-grid,
+      .roles-list {
         grid-template-columns: 1fr;
       }
 
-      .bento-grid,
-      .blueprint-grid {
-        grid-template-columns: 1fr;
+      .role-card.wide {
+        grid-column: span 1;
       }
 
       .contact-stack {
@@ -750,9 +838,10 @@
       </div>
       <nav class="nav-links mono">
         <a href="#snapshot">01. DATA</a>
-        <a href="#craft">02. CRAFT</a>
-        <a href="#blueprint">03. CAMPUS</a>
-        <a href="#manifesto">04. MANIFESTO</a>
+        <a href="#roles">02. ROLES</a>
+        <a href="#craft">03. CRAFT</a>
+        <a href="#blueprint">04. CAMPUS</a>
+        <a href="#manifesto">05. MANIFESTO</a>
       </nav>
       <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">PAPER MODE</button>
     </div>
@@ -774,13 +863,12 @@
           I am <strong>Sushant Kumar</strong> — a 1st-year B.Tech CSE undergraduate, public policy researcher, and visual storyteller turning dense economic data, AI systems, and student ideas into high-contrast stories people actually stop to read.
         </p>
         <div class="cover-actions">
-          <a href="#craft" class="btn-primary">See Visual Craft Demo &rarr;</a>
-          <a href="#blueprint" class="btn-ghost">CU-UP Campus Blueprint</a>
+          <a href="#roles" class="btn-primary">Explore Leadership Roles &rarr;</a>
+          <a href="#craft" class="btn-ghost">See Visual Craft Demo</a>
         </div>
       </div>
 
       <div class="cover-card" id="coverCard">
-        <!-- Optional: Upload portrait.jpg in the same GitHub folder to automatically show your photo -->
         <img src="portrait.jpg" alt="Sushant Kumar" class="portrait" id="portraitImg" onload="document.getElementById('coverCard').classList.add('has-photo'); document.getElementById('fallbackArt').style.display='none';" onerror="this.style.display='none';" />
 
         <div class="cover-overlay-top mono">
@@ -847,9 +935,90 @@
       </div>
     </section>
 
-    <!-- PAGE 3: INTERACTIVE PROOF OF CRAFT -->
+    <!-- PAGE 3: ACTIVE ROLES & ECOSYSTEM LEADERSHIP -->
+    <section id="roles" class="reveal">
+      <div class="section-tag"><span>02</span> ACTIVE ROLES &amp; LEADERSHIP</div>
+      <h2>Proven campus distribution across AI, policy, and governance.</h2>
+      <p class="section-intro">
+        I actively lead student communities, national ambassador ecosystems, and AI developer workflows — giving me direct reach across engineering cohorts at Chandigarh University, Uttar Pradesh.
+      </p>
+
+      <div class="roles-list">
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-org">Young Leaders for Active Citizenship (YLAC)</span>
+            <span class="role-date">Sep 2026 – Present</span>
+          </div>
+          <h3>Founding President — YLAC Policy Collective @ CU-UP</h3>
+          <p>Selected by YLAC to establish and lead the campus chapter at Chandigarh University, Uttar Pradesh — organizing policy-learning circles, expert sessions, and editorial awareness campaigns.</p>
+          <div class="role-skills">
+            <span class="skill-chip">Leadership</span>
+            <span class="skill-chip">Public Policy</span>
+            <span class="skill-chip">Campus Chapter</span>
+          </div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-org">MyGov India (MeitY, Govt. of India)</span>
+            <span class="role-date">Jul 2026 – Present</span>
+          </div>
+          <h3>MyGov Campus Ambassador</h3>
+          <p>Officially appointed under the Ministry of Electronics &amp; Information Technology (MeitY) to spearhead citizen engagement, public policy awareness, and digital governance initiatives across campus.</p>
+          <div class="role-skills">
+            <span class="skill-chip">Digital Governance</span>
+            <span class="skill-chip">Citizen Engagement</span>
+            <span class="skill-chip">Level 5 Change Maker</span>
+          </div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-org">Google • Official GID: 14161</span>
+            <span class="role-date">Nov 2026 – Present</span>
+          </div>
+          <h3>Google Student Ambassador</h3>
+          <p>Selected for the Google Student Ambassador Program 2026 to lead generative AI literacy, developer engagement, and Gemini ecosystem adoption across cohorts at Chandigarh University, Uttar Pradesh.</p>
+          <div class="role-skills">
+            <span class="skill-chip">Generative AI</span>
+            <span class="skill-chip">LLMs</span>
+            <span class="skill-chip">Developer Advocacy</span>
+          </div>
+        </article>
+
+        <article class="role-card">
+          <div class="role-top">
+            <span class="role-org">ElevenLabs • Community Partner</span>
+            <span class="role-date">Nov 2026 – Present</span>
+          </div>
+          <h3>ElevenLabs Ambassador</h3>
+          <p>Officially selected as a Community Partner mandated to build, pressure-test, and showcase production-ready Voice AI workflows using the ElevenLabs Conversational AI SDK.</p>
+          <div class="role-skills">
+            <span class="skill-chip">Voice AI</span>
+            <span class="skill-chip">Conversational AI SDK</span>
+            <span class="skill-chip">Generative AI Tools</span>
+          </div>
+        </article>
+
+        <article class="role-card wide">
+          <div class="role-top">
+            <span class="role-org">Chandigarh University, Uttar Pradesh</span>
+            <span class="role-date">Aug 2026 – Present</span>
+          </div>
+          <h3>Class Representative — B.Tech Computer Science &amp; Engineering</h3>
+          <p><strong>Systemic Feedback Loops:</strong> Elected to architect direct communication channels between the student body, faculty, and university administration to resolve academic and resource-allocation bottlenecks.</p>
+          <div class="role-skills">
+            <span class="skill-chip">Student Governance</span>
+            <span class="skill-chip">Institutional Coordination</span>
+            <span class="skill-chip">Community Operations</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 4: INTERACTIVE PROOF OF CRAFT -->
     <section id="craft" class="reveal">
-      <div class="section-tag"><span>02</span> INTERACTIVE CRAFT DEMO</div>
+      <div class="section-tag"><span>03</span> INTERACTIVE CRAFT DEMO</div>
       <h2>How I turn dense data into scroll-stopping visuals.</h2>
       <p class="section-intro">
         Most students stop at raw paragraphs or cluttered slides. Toggle below to see how I redesign complex public policy research (from my VBYLD 2027 paper) into an editorial visual story.
@@ -924,9 +1093,9 @@
       </div>
     </section>
 
-    <!-- PAGE 4: CAMPUS BLUEPRINT -->
+    <!-- PAGE 5: CAMPUS BLUEPRINT -->
     <section id="blueprint" class="reveal">
-      <div class="section-tag"><span>03</span> CAMPUS EXECUTION PLAN</div>
+      <div class="section-tag"><span>04</span> CAMPUS EXECUTION PLAN</div>
       <h2>What I will build as an Adobe NEXT// Campus Leader.</h2>
       <p class="section-intro">
         At an engineering-heavy campus like Chandigarh University, Uttar Pradesh, brilliant projects often lose because of weak visual storytelling. Here is my 3-part plan to fix that.
@@ -956,11 +1125,11 @@
       </div>
     </section>
 
-    <!-- PAGE 5: BACK COVER / MANIFESTO -->
+    <!-- PAGE 6: BACK COVER / MANIFESTO -->
     <section id="manifesto" class="reveal">
       <div class="manifesto">
         <div>
-          <div class="section-tag"><span>04</span> CREATIVE MANIFESTO</div>
+          <div class="section-tag"><span>05</span> CREATIVE MANIFESTO</div>
           <blockquote>
             "Code builds the engine. Policy writes the rules. Design decides whether anyone actually cares."
           </blockquote>
@@ -987,7 +1156,6 @@
   </footer>
 
   <script>
-    // Theme Toggle (Dark Ink <-> Editorial Paper)
     const themeToggle = document.getElementById('themeToggle');
     const htmlEl = document.documentElement;
 
@@ -997,7 +1165,6 @@
       themeToggle.textContent = isDark ? 'DARK INK MODE' : 'PAPER MODE';
     });
 
-    // Interactive Proof of Craft Toggle
     function switchCraft(mode) {
       const btnRaw = document.getElementById('btnRaw');
       const btnVisual = document.getElementById('btnVisual');
@@ -1017,7 +1184,6 @@
       }
     }
 
-    // Smooth Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
